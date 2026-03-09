@@ -23,10 +23,10 @@ def main():
         - Read Content of a file, complete function schema is: {str(schema_get_file_content)}
         - Write to a file , create or update, complete function schema is: {str(schema_write_files_content)}
         - Run a python file with optional arguments, complete function schema is: {str(schema_run_python_file)}
-        All paths you provide should be relative to the working directory. You do not need to specify the working 
+        All paths you provide should be relative to the working directory. You do not need to specify the working directory
         in your function calls as it is automatically injected for security reasons.
-        only respond with a strict json structure in format:{{"is_function_call": "yes","name": "<function_name>", "args": {{<function_args>}}}} if the user query requires any action,
-        otherwise respond with normal text response with format: {{"is_function_call": "no", "response": "<your_response>"}}.
+        If the user query requires any action then respond only with a strict json structure like:{{"is_function_call": "yes", "name": "<function_name>", "args": {{<function_args>}}}},
+        If no action needed respond with: {{"is_function_call": "no", "response": "<your_response>"}}.
         Below is actual user question:\n
         """
     if len(sys.argv) < 2:
@@ -96,17 +96,17 @@ def gemini_call(messages):
         json_response = json.loads(response.text)
         print(json_response)
         
-        if json_response["is_function_call"] == "no":
-            print(f"Model response: {json_response['response']}")
-            return
+        # if json_response["is_function_call"] == "no":
+        #     print(f"Model response: {json_response['response']}")
+        #     return
         
-        class FunctionCall:
-            def __init__(self, name, args):
-                self.name = name
-                self.args = args
-        function_call = FunctionCall(name=json_response["name"], args=json_response["args"])
-        result = call_function(function_call)
-        print(result)
+        # class FunctionCall:
+        #     def __init__(self, name, args):
+        #         self.name = name
+        #         self.args = args
+        # function_call = FunctionCall(name=json_response["name"], args=json_response["args"])
+        # result = call_function(function_call)
+        # print(result)
         return
 
 

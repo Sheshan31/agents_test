@@ -25,8 +25,9 @@ def main():
         - Run a python file with optional arguments, complete function schema is: {str(schema_run_python_file)}
         All paths you provide should be relative to the working directory. You do not need to specify the working directory
         in your function calls as it is automatically injected for security reasons.
-        If the user query requires any action then respond only with a strict json structure like:{{"is_function_call": "yes", "name": "<function_name>", "args": {{<function_args>}}}},
-        If no action needed respond with: {{"is_function_call": "no", "response": "<your_response>"}}.
+        If the user query requires any action then only respond with complete plan having all function call sequence which needs to be executed with a strict json structure like:
+        {{"is_function_call": "yes", "function_call_sequence":["name": "<function_name>", "args": {{<function_args>}}]}},
+        If no action needed respond with: {{"is_function_call": "no", "response": "<your_response>"}}. Don't include any other text in the response except the json. Always respond with the json having above mentioned structure.
         Below is actual user question:\n
         """
     if len(sys.argv) < 2:
